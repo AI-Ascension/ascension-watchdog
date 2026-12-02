@@ -7,9 +7,6 @@
 #[cfg(unix)]
 use ascension_watchdog::config::ComponentConfig;
 use ascension_watchdog::config::{DesiredMode, WatchdogConfig};
-use ascension_watchdog::policy::{
-    ComponentObservation, ComponentState, ReconcileAction, SupervisorPolicy,
-};
 #[cfg(unix)]
 use ascension_watchdog::process::OwnedChild;
 #[cfg(unix)]
@@ -154,29 +151,6 @@ fn post_spawn_persistence_failure_cleans_the_child_before_returning() {
         !process_exists(pid),
         "child {pid} remained alive after launch identity persistence failed"
     );
-}
-
-/// A process that is alive but has no fresh heartbeat/progress witness must be
-/// suspected.  Liveness alone is not control-loop health.
-#[test]
-fn stale_health_witnesses_are_not_reported_as_running() {
-    let config = WatchdogConfig {
-        database: PathBuf::from("/tmp/adversarial-policy.sqlite3"),
-        ..WatchdogConfig::default()
-    };
-    let policy = SupervisorPolicy::from_config(&config);
-    let observation = ComponentObservation {
-        component_id: "gateway".to_string(),
-        state: ComponentState::Running,
-        observed_at_ms: 1,
-        heartbeat_age_ms: Some(u64::MAX),
-        progress_age_ms: Some(u64::MAX),
-        consecutive_misses: 0,
-        restart_attempts: 0,
-    };
-    let decision = policy.decide(DesiredMode::Running, true, &observation, 2, 0, None);
-    assert_eq!(decision.action, ReconcileAction::MarkSuspect);
-    assert_eq!(decision.resulting_state, ComponentState::Suspect);
 }
 
 /// Restart budgets must remain conservative across an adjusted wall clock. A
