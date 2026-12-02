@@ -13,6 +13,7 @@ use ascension_watchdog::process::OwnedChild;
 use ascension_watchdog::runtime::Supervisor;
 use ascension_watchdog::storage::Store;
 use rusqlite::Connection;
+#[cfg(unix)]
 use std::path::PathBuf;
 #[cfg(unix)]
 use std::time::{Duration, Instant};
