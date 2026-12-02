@@ -1,0 +1,70 @@
+{
+ "outputs": {
+  "banner.png": {
+   "bytes": 52539,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      72.2,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Rust"
+    },
+    {
+     "box": [
+      604.2,
+      243.0,
+      122.8,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Runbooks"
+    },
+    {
+     "box": [
+      739.1,
+      243.0,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    }
+   ],
+   "fingerprint": "e720dd554276a96ec39578bff57dbde55a8017121911ade2d780ec0fc2d0728e",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1359537708,
+   "scale": 1,
+   "sha256": "ec792f8b65a83025add77a5586428ed3411bd8eab49f4eb154e8161d140ad7cd",
+   "staged_description": {
+    "live_description_sha256": "7ad43ff2d6b000bd3cb969e1655b38eb94a1547c822089de2ce8b332e0dd0ce9",
+    "sha256": "f953a6909bfae6816c812a36cf9b2a299b1a3a30d60c96ed8a400cbdcc25d38c",
+    "text": "Manage deployment configuration and runbooks for Ascension Watchdog."
+   }
+  },
+  "card.svg": {
+   "bytes": 31447,
+   "fingerprint": "e720dd554276a96ec39578bff57dbde55a8017121911ade2d780ec0fc2d0728e",
+   "repository_id": 1359537708,
+   "sha256": "e71a5f76df3bcbefc607e75cfc7e433b7ef431c20824c233a332cd942d04fc04",
+   "staged_description": {
+    "live_description_sha256": "7ad43ff2d6b000bd3cb969e1655b38eb94a1547c822089de2ce8b332e0dd0ce9",
+    "sha256": "f953a6909bfae6816c812a36cf9b2a299b1a3a30d60c96ed8a400cbdcc25d38c",
+    "text": "Manage deployment configuration and runbooks for Ascension Watchdog."
+   }
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
