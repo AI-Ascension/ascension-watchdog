@@ -9,38 +9,49 @@ fn running_observation() -> ComponentObservation {
         state: ComponentState::Running,
         observed_at_ms: 1_000,
         heartbeat_age_ms: Some(0),
-        progress_age_ms: Some(0),
+        progress_age_ms: None,
         consecutive_misses: 0,
         restart_attempts: 0,
     }
 }
 
 #[test]
-fn missing_or_stale_heartbeat_cannot_report_running() {
-    let policy = SupervisorPolicy::from_config(&WatchdogConfig::default());
-    for age in [None, Some(6_001), Some(u64::MAX)] {
-        let mut observation = running_observation();
-        observation.heartbeat_age_ms = age;
+fn running_health_respects_heartbeat_and_miss_boundaries() {
+    use ComponentState::{Running, Suspect};
+    use ReconcileAction::{MarkSuspect, Noop};
+
+    let policy = SupervisorPolicy::from_config(&WatchdogConfig {
+        probe_interval_ms: 2_000,
+        suspect_threshold: 3,
+        ..WatchdogConfig::default()
+    });
+    for (heartbeat_age_ms, progress_age_ms, consecutive_misses, action, state) in [
+        (Some(0), None, 0, Noop, Running),
+        (Some(6_000), Some(120_000), 2, Noop, Running),
+        (None, Some(0), 0, MarkSuspect, Suspect),
+        (Some(6_001), None, 0, MarkSuspect, Suspect),
+        (Some(u64::MAX), Some(u64::MAX), 0, MarkSuspect, Suspect),
+        (Some(0), None, 3, MarkSuspect, Suspect),
+    ] {
+        let observation = ComponentObservation {
+            heartbeat_age_ms,
+            progress_age_ms,
+            consecutive_misses,
+            ..running_observation()
+        };
         let result = policy.decide(DesiredMode::Running, true, &observation, 1_000, 0, None);
-        assert_eq!(result.action, ReconcileAction::MarkSuspect);
-        assert_eq!(result.resulting_state, ComponentState::Suspect);
+        assert_eq!(
+            (result.action, result.resulting_state),
+            (action, state),
+            "heartbeat age {heartbeat_age_ms:?}, misses {consecutive_misses}"
+        );
     }
 }
 
 #[test]
-fn unchanged_progress_alone_does_not_restart_valid_inference() {
+fn stop_and_quarantine_precede_a_fresh_heartbeat() {
     let policy = SupervisorPolicy::from_config(&WatchdogConfig::default());
-    let mut observation = running_observation();
-    observation.progress_age_ms = Some(120_000);
-    let result = policy.decide(DesiredMode::Running, true, &observation, 1_000, 0, None);
-    assert_eq!(result.action, ReconcileAction::Noop);
-    assert_eq!(result.resulting_state, ComponentState::Running);
-}
-
-#[test]
-fn durable_stop_precedes_even_a_fresh_heartbeat() {
-    let policy = SupervisorPolicy::from_config(&WatchdogConfig::default());
-    let result = policy.decide(
+    let stopped = policy.decide(
         DesiredMode::Stopped,
         true,
         &running_observation(),
@@ -48,7 +59,16 @@ fn durable_stop_precedes_even_a_fresh_heartbeat() {
         0,
         None,
     );
-    assert_eq!(result.action, ReconcileAction::Stop);
+    assert_eq!(stopped.action, ReconcileAction::Stop);
+    assert_eq!(stopped.resulting_state, ComponentState::Stopped);
+
+    let observation = ComponentObservation {
+        state: ComponentState::Quarantined,
+        ..running_observation()
+    };
+    let quarantined = policy.decide(DesiredMode::Running, true, &observation, 1_000, 0, None);
+    assert_eq!(quarantined.action, ReconcileAction::Quarantine);
+    assert_eq!(quarantined.resulting_state, ComponentState::Quarantined);
 }
 
 #[cfg(target_os = "linux")]
