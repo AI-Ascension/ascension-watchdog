@@ -1,0 +1,74 @@
+{
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
+ "fingerprint": "05599c9f616bf292da5db7e5b51c69d2f75b67049d8eac1f34b74e15378b2dc8",
+ "inputs": {
+  "description": "Manage AI-Ascension deployment processes with deterministic supervision and crash recovery.",
+  "icon_sha256": null,
+  "language": "Rust",
+  "license": "MIT",
+  "override_sha256": "63c1b340feae178de971847fc142ddb1d3bc3ae79508e01b5d0d7ff9b4b44341",
+  "owner": "AI-Ascension",
+  "repo": "ascension-watchdog",
+  "topics": [
+   "ai-ascension",
+   "crash-recovery",
+   "process-supervision",
+   "project-planning",
+   "watchdog"
+  ],
+  "type": "workspace",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 68638,
+   "chips": [
+    {
+     "box": [
+      520,
+      243.0,
+      121.0,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Rust 1.97+"
+    },
+    {
+     "box": [
+      653.0,
+      243.0,
+      144.8,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "MIT licensed"
+    },
+    {
+     "box": [
+      809.8,
+      243.0,
+      207.7,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Linux and Windows"
+    }
+   ],
+   "fingerprint": "05599c9f616bf292da5db7e5b51c69d2f75b67049d8eac1f34b74e15378b2dc8",
+   "icon_source": "family-wordmark",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1359537708,
+   "scale": 2,
+   "sha256": "0647d9748e85536adbcb680e9ebfee2fc6a3652378812e4379274e4360ce8b7a"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
