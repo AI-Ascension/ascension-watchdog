@@ -1,0 +1,3 @@
+chips:
+  key: ["Rust 1.97+", "MIT licensed"]
+  attrs: ["Linux and Windows"]
